@@ -1,0 +1,28 @@
+// -----------------------------------------------------------------------------
+// Project : CNPot                                                 /          \
+// Filename: tasks.json                                           |     ()     |
+// Date    : 12/10/2026                                           |            |
+// Author  : cyclopticnerve                                       |   \____/   |
+// License : WTFPLv2                                               \          /
+// -----------------------------------------------------------------------------
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PyBaker",
+            "type": "shell",
+            "command": "pybaker",
+            "problemMatcher": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
+// -)

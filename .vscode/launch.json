@@ -1,0 +1,22 @@
+// -----------------------------------------------------------------------------
+// Project : CNPot                                                 /          \
+// Filename: launch.json                                          |     ()     |
+// Date    : 12/10/2026                                           |            |
+// Author  : cyclopticnerve                                       |   \____/   |
+// License : WTFPLv2                                               \          /
+// -----------------------------------------------------------------------------
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Curr Args",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "args": "${command:pickArgs}"
+        }
+    ]
+}
+// -)

@@ -1,0 +1,57 @@
+README.md
+    check version/short desc after bake
+    save wtfpl badge locally
+pyproject.toml
+    check version/short desc after bake
+    do we need package dirs/self install?
+develop.py
+    NEXT: get name_venv/FILE_REQS from cfg instead of dunders?
+pyplate
+    both need work
+test_cnpot.py
+    need a completely separate project to test in
+
+ ===============================================================================
+
+unit testing in vscode pane
+
+FIXME: xgettext does not like files with spaces-puts unicode in comments
+        try from cmd line
+FIXME: github
+FIXME: no i18n in cnpot, only tests.MyProject
+#FIXME: path.read_text/path.write_text()
+# FIXME: test using:
+
+# activate venv
+# LANGUAGE=es python3 ./src/python/src/source.py
+
+TODO use toml instead of json to allow comments in cfg files
+TODO: who has +x/shebang
+TODO: compare all docstrings to google style
+
+# DONE: test in/out files with spaces for quoting
+# DONE: test for all strs/paths OUTSIDE project_dir
+
+# NEXT: (CLI) verbose param combines stdout and stderr from all subprocs
+# where does print() go?
+# NEXT: (CLI) config file is namespaced to allow embedding in other configs
+
+
+TODO: if no sources or only blank, use cwd?
+    # TODO: none exist, empty list, all or None?
+    # TODO: should we do this? user went to the trouble to explicitly set
+    # an empty string in a list, maybe they WANT Path("")?
+
+    # TODO: empty val here could be used as all [project_dir] or none
+    # (comment it)
+
+# TODO: warn or create default? or both? (i.e. warn/say "creating")
+# NB: use project_dir/i18n/project_dir.desktop
+
+# NEXT: if desk_in and desk_out is None, use
+"project_dir/i18n/project_dir.desktop"
+
+# NEXT: remove any po/mo files not in langs
+# NEXT: remove unsupported langs (in init)
+
+make pylance "not used" a problem

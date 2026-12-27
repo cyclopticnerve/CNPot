@@ -1,0 +1,202 @@
+# ------------------------------------------------------------------------------
+# Package : CNPot                                                  /          \
+# Filename: checklist.txt                                         |     ()     |
+# Date    : 03/22/2025                                            |            |
+# Author  : cyclopticnerve                                        |   \____/   |
+# License : WTFPLv2                                                \          /
+# ------------------------------------------------------------------------------
+
+Initialize
+
+    VSCodium
+        [] Create venv - $ python -m venv .venv
+        [] Activate venv - $ source .venv/bin/activate
+        [] Install reqs - $ python -m pip install -r requirements.txt
+
+        Mod/Pkg
+            [] Install in venv - $ python -m pip install -e .
+
+        [] Stage all changes
+        [] Commit 'first commit'
+        [] Publish 'main' branch
+        [] Checkout new branch 'dev' from 'main'
+        [] Publish 'dev' branch
+
+    GitHub
+        [] Make 'dev' default branch
+        [] Add description and keywords to repo settings
+
+================================================================================
+
+Release
+
+    [] Update tree (should be done in pybaker.py)
+
+    Glade
+        [] icon in src is 128x128 png
+        [] Toolkit version matches gi.repository number
+        [] All I18N strings must have comments
+        [] About dialog icon path
+        [] File properties in Glade - errors, load images from rel,
+
+    I18N
+        [] Use gettext _ for all user-facing strings
+        [] Format numbers/dates/currency
+            https://phrase.com/blog/posts/beginners-guide-to-locale-in-python/
+        [] Do I18N for .pot/.mo in src/gui/locale
+
+    VSCodium
+
+        All
+            [] Do style guide for all files in tree (misc/style.txt)
+            [] Screenshot in misc/README
+            [] TODO tree
+            [] todo.txt file
+            [] Check dependencies in pyproject.toml and install.py
+            [] Update extra files in MANIFEST.in
+            [] README usage/notes
+            [] Change version number in conf/strings.json
+            [] Do reqs - $ python -m pip3 freeze > requirements.txt
+            [] Changelog - $ git log --pretty='- %s' > CHANGELOG.md
+            [] Generate docs
+            cd <pkg name>
+            python -m pdoc -o ../docs -d google --favicon "https://github.com/cyclopticnerve.png" --footer-text "\"In the kingdom of the blind, the man with one eye is King.\"" --logo "https://github.com/cyclopticnerve.png?size=64" *.py
+            [] Run conf/pybaker.py
+            [] Update VSCodeCounter
+            [] Commit/push 'dev' for 'next release'
+
+        Branch 'dev'
+            ??? [] Unit tests
+
+            Mod/Pkg
+                [] Test build - $ python -m build
+
+            [] Test in VM using GitHub/README
+
+        Branch 'release'
+            [] Checkout new branch 'release' from 'dev'
+            [] Publish branch
+            [] Change all DEBUG constants to 0
+            ??? [] Modify files as necessary (delete .gitignore, etc.)
+            [] Build - $ python -m build
+            ??? [] Upload to TestPyPI/PyPI
+            [] Commit/push 'release'
+
+        branch 'main'
+            [] Checkout 'main'
+            [] Merge from 'release' to 'main' (git checkout 'main'; git merge 'release')
+            [] Delete release branch
+            [] Tag with version number 'vX.X.X'
+            [] Push 'main'
+            [] Checkout 'dev'
+
+    GitHub
+        [] Check/update description and keywords in repo settings
+        [] Draft release
+        [] Make sure target is main
+        [] Add CHANGELOG.md
+
+================================================================================
+
+Reset all checks below 'Release'
+    [] Ctrl-H, replace [X] with []
+make a pyproject.toml
+add:
+[tool.setuptools]
+packages = ["MyProject"]
+
+activate venv
+pip install -e .
+
+run "cnpot.py"
+translate
+make sure helper has correct domain
+cd to CNPot/src/python/src
+run "LANGUAGE=xx python3 ./source.py
+
+merge: ?
+
+
+1. Run PB on project
+	1a. Make sure you are checked out and merged on release branch
+    1b. Change DOCS_USE_RM to true
+    1c. Fix pyplate/project.json PUB_ACT
+    1d. Run PB
+
+2. Commit/Push
+    2a. Commit & Push
+    2b. Use GitGraph to tag local/remote
+
+3. Github
+    3a. Create release
+    3b. Add dist to release
+# ------------------------------------------------------------------------------
+# Package : CNPot                                                  /          \
+# Filename: style.txt                                             |     ()     |
+# Date    : 03/22/2025                                            |            |
+# Author  : cyclopticnerve                                        |   \____/   |
+# License : WTFPLv2                                                \          /
+# ------------------------------------------------------------------------------
+
+[] 2+ part vars: \b[a-zA-Z]+_[a-zA-Z]+\b
+
+    check for _path, _file, _dir, _str, _lst and swap
+    check for path_, file_, dir_, str_, lst_
+
+    check for _proj and make _prj
+    check for proj_ and make prj_
+
+    check for _prj and swap
+    check for prj_
+
+    path - whole thing
+    file - name/ext only
+    dir - up to name or if a folder
+
+[] check for single quotes: (?<!")"(?!") (skips triple-doubles in docstrings)
+[] also check for empty double quotes: (?<!")""(?!")
+
+[] no += for strings
+
+[] Headers/footers
+
+[] spellcheck
+
+[] over 80 cols
+
+[] use list/dict comprehensions (look for (for) loops)
+
+[] reduce re flags/groups
+
+[] cli/gui: function/method not called from main: start with underscore
+[] mod/pkg: Private functions/methods start with underscore
+
+[] 'method' in a class, 'function' in a module
+
+[] Docstrings
+    class docstring methods/functions match short desc
+    short desc matches comment block
+    last line of long desc ends w/ a period
+
+TODO: header/footer
+TODO: import order
+TODO: mark private w/ _ / Final[type]
+TODO: types for vars and params
+TODO: param defaults
+TODO: all strings at top
+TODO: check all vars/constants are ued more than once
+TODO: unit tests
+TODO: docstrings (short desc, args, returns, raises, long desc)
+
+DO THESE LAST!!!
+1: ctrl+s to format
+2: 80 columns (can it touch? ok for divs, but not text/code)
+
+tree -a -n -I .venv* -I .git -I __pycache__ --dirsfirst -o tree.txt
+
+make sure all globals are actually used
+hover over all docstrings to check formatting
+
+docstrings: short desk, args, raises, returns, long desc
+
+-)

@@ -1,0 +1,72 @@
+.
+├── dist
+│   └── ABOUT
+├── docs
+│   ├── API
+│   │   └── cnpot
+│   │       └── cnpot.md
+│   ├── images
+│   │   ├── cnpot.png
+│   │   └── no_ai.png
+│   ├── img
+│   │   └── favicon.ico
+│   └── index.md
+├── i18n
+│   ├── locales
+│   ├── po
+│   └── CNPot.pot
+├── images
+│   ├── cnpot.png
+│   └── no_ai.png
+├── pyplate
+│   ├── private
+│   │   └── private.json
+│   └── project.json
+├── src
+│   └── cnpot.py
+├── tests
+│   ├── MyProject
+│   │   ├── i18n
+│   │   │   ├── locales
+│   │   │   ├── po
+│   │   │   └── MyProject.pot
+│   │   └── src
+│   │       ├── gui
+│   │       │   ├── desktop
+│   │       │   │   ├── CNPot.desktop
+│   │       │   │   └── template.desktop
+│   │       │   ├── gui.glade
+│   │       │   └── gui.ui
+│   │       ├── i18n
+│   │       │   ├── locales
+│   │       │   ├── po
+│   │       │   └── src.pot
+│   │       └── python
+│   │           ├── helpers
+│   │           │   └── i18n.py
+│   │           ├── source.py
+│   │           └── space source.py
+│   └── test_cnpot.py
+├── todo
+│   ├── misc
+│   │   ├── office
+│   │   │   ├── cnpot.odg
+│   │   │   ├── cnpot.ods
+│   │   │   └── plan.odt
+│   │   ├── cnpot.json
+│   │   └── project.txt
+│   └── todo.txt
+├── .vscode
+│   ├── launch.json
+│   ├── settings.json
+│   └── tasks.json
+├── [X]develop.py
+├── .gitignore
+├── [X] LICENSE.txt
+├── [X] mkdocs.yml
+├── [?] pyproject.toml
+├── [?] README.md
+├── [X] requirements.txt
+└── [X] tree.txt
+
+31 directories, 39 files

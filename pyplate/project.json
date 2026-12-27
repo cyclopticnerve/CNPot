@@ -1,0 +1,101 @@
+{
+    "PUB_META": {
+        "META_SHORT_DESC": "A lightweight i18n library for Python projects",
+        "META_VERSION": "0.0.0",
+        "META_KEYWORDS": ["Python", "i18n"],
+        "META_DEPS": {
+            "Python 3.14+": "https://python.org"
+        },
+        "META_CATS": []
+    },
+    "PUB_BL": {
+        "SKIP_ALL": [
+            ".git",
+            ".venv*",
+            ".VSCodeCounter",
+            "*.code-workspace",
+            "dist",
+            "docs",
+            "i18n",
+            "misc",
+            "site",
+            "todo",
+            "LICENSE.txt",
+            "requirements.txt",
+            "**/__pycache__",
+            "**/*.egg-info",
+            "pyplate"
+        ],
+        "SKIP_CONTENTS": [
+            "**/*.png",
+            "**/*.jpg",
+            "**/*.jpeg",
+            "**/*.ico"
+        ],
+        "SKIP_HEADER": [],
+        "SKIP_CODE": [
+            "conf"
+        ],
+        "SKIP_TREE": [
+            ".git",
+            ".venv*",
+            ".VSCodeCounter",
+            "dist",
+            "site",
+            "docs",
+            "**/__pycache__",
+            "**/*.egg-info"
+        ]
+    },
+    "PUB_ACT": {
+        "ACT_VENV": true,
+        "ACT_REQS": true,
+        "ACT_GIT": true,
+        "ACT_INST": true,
+        "ACT_PURGE": true,
+        "ACT_I18N": true,
+        "ACT_META": true,
+        "ACT_PLACE": true,
+        "ACT_EDIT": true,
+        "ACT_MAKE_DOCS": true,
+        "ACT_TREE": true,
+        "ACT_FREEZE": true,
+        "ACT_BAKE_DOCS": true,
+        "ACT_DEPLOY_DOCS": true,
+        "ACT_COMPRESS": true,
+        "ACT_REM_DIST": true
+    },
+    "PUB_DIST": {
+        "cnpot": "",
+        "pyproject.toml": ""
+    },
+    "PUB_DOCS": {
+        "DOCS_THEME": "readthedocs",
+        "DOCS_USE_RM": false,
+        "DOCS_MAKE_API": true,
+        "DOCS_DIR_API": [
+            "cnpot"
+        ]
+    },
+    "PUB_I18N": {
+        "SOURCES": [
+            "cnpot"
+        ],
+        "OUTPUT": "i18n",
+        "TAG": "I18N",
+        "CHARSET": "UTF-8",
+        "CLANGS": {
+            "Python": [
+                ".py"
+            ],
+            "Glade": [
+                ".ui",
+                ".glade"
+            ],
+            "Desktop": [
+                ".desktop"
+            ]
+        }
+    },
+    "PUB_INST": {}
+}

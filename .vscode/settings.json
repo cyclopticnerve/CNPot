@@ -1,0 +1,84 @@
+// -----------------------------------------------------------------------------
+// Project : CNPot                                                 /          \
+// Filename: settings.json                                        |     ()     |
+// Date    : 12/10/2026                                           |            |
+// Author  : cyclopticnerve                                       |   \____/   |
+// License : WTFPLv2                                               \          /
+// -----------------------------------------------------------------------------
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": "",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    "cSpell.words": [
+        "abstra",
+        "Abstra",
+        "Automagically",
+        "celerybeat",
+        "cnpot",
+        "Connor",
+        "cyclopticnerve",
+        "cython",
+        "Cython",
+        "dmypy",
+        "docstrings",
+        "dunders",
+        "envrc",
+        "gtfo",
+        "Hocevar",
+        "htmlcov",
+        "ipython",
+        "marimo",
+        "Marimo",
+        "mkdocs",
+        "mkdocstrings",
+        "mnesia",
+        "msginit",
+        "mypy",
+        "nosetests",
+        "oblig",
+        "obvs",
+        "pipenv",
+        "Pipfile",
+        "pybuilder",
+        "pycache",
+        "pyenv",
+        "pyflow",
+        "pypa",
+        "pypackages",
+        "pypirc",
+        "pyplate",
+        "pyproject",
+        "pytest",
+        "pytype",
+        "reqs",
+        "ropeproject",
+        "scrapy",
+        "Scrapy",
+        "sdist",
+        "setuptools",
+        "Spyder",
+        "spyderproject",
+        "spyproject",
+        "streamlit",
+        "Streamlit",
+        "strs",
+        "subprocs",
+        "venv",
+        "webassets",
+        "xgettext"
+    ],
+    "python.testing.unittestArgs": [
+        "-v",
+        "-s",
+        "./tests",
+        "-p",
+        "*test*.py"
+    ],
+    "python.testing.pytestEnabled": false,
+    "python.testing.unittestEnabled": true
+}
+// -)

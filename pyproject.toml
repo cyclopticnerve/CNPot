@@ -1,0 +1,33 @@
+# ------------------------------------------------------------------------------
+# Package : CNPot                                                  /          \
+# Filename: pyproject.toml                                        |     ()     |
+# Date    : 12/10/2026                                            |            |
+# Author  : cyclopticnerve                                        |   \____/   |
+# License : WTFPLv2                                                \          /
+# ------------------------------------------------------------------------------
+
+[build-system]
+requires = ["setuptools>=78.1.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "CNPot"
+version = "0.0.0"
+description = "Short description"
+authors = [{ name = "cyclopticnerve", email = "cyclopticnerve@gmail.com" }]
+readme = "README.md"
+license = { file = "LICENSE.txt" }
+classifiers = [
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+]
+keywords = []
+dependencies = []
+requires-python = ">=3.14"
+
+[project.urls]
+homepage = "https://github.com/cyclopticnerve/CNPot"
+
+# -)

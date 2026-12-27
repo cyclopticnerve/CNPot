@@ -1,0 +1,81 @@
+# Spanish translations for MyProject package.
+# Copyright (C) 2026 cp
+# This file is distributed under the same license as the MyProject package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MyProject ver\n"
+"Report-Msgid-Bugs-To: bugs\n"
+"POT-Creation-Date: 2026-12-27 14:29-0500\n"
+"PO-Revision-Date: 2026-12-27 14:29-0500\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. button comment glade
+#: src/gui/gui.glade:9
+msgctxt "button context glade"
+msgid "button text glade"
+msgstr ""
+
+#. button comment ui
+#: src/gui/gui.ui:9
+msgctxt "button context ui"
+msgid "button text ui"
+msgstr ""
+
+#: src/python/source.py:24
+msgid "string1"
+msgstr ""
+
+#: src/python/source.py:28
+msgid "string2"
+msgstr ""
+
+#: src/python/source.py:45
+msgid "string3"
+msgstr ""
+
+#: src/python/source.py:54
+msgid "string4"
+msgstr ""
+
+#: src/python/source.py:73 ⁨src/python/space source.py⁩:73
+msgid "I have {} item"
+msgid_plural "I have {} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/python/source.py:81 ⁨src/python/space source.py⁩:81
+msgid "One item"
+msgstr ""
+
+#: src/python/source.py:83 ⁨src/python/space source.py⁩:83
+msgid "{} items"
+msgstr ""
+
+#: src/python/source.py:96 ⁨src/python/space source.py⁩:96
+#, python-brace-format
+msgid "The word '{0}' has {1} characters"
+msgstr ""
+
+#: ⁨src/python/space source.py⁩:24
+msgid "space string1"
+msgstr ""
+
+#: ⁨src/python/space source.py⁩:28
+msgid "space string2"
+msgstr ""
+
+#: ⁨src/python/space source.py⁩:45
+msgid "space string3"
+msgstr ""
+
+#: ⁨src/python/space source.py⁩:54
+msgid "space string4"
+msgstr ""
