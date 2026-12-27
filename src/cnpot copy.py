@@ -33,9 +33,8 @@ affecting existing files.
 All of this is done in a single, top-level function.
 
 That being said, it is dumb. VERY VERY DUMB!!!
-It doesn't have any filters for inclusion/exclusion, or path hacks, so running
-it from anything but your project's top folder is a VERY bad idea (ask me know
-I know -)
+It doesn't have any filters for inclusion/exclusion, so setting
+the source folder to a subfolder lets you avoid scanning your venv.
 """
 
 # ------------------------------------------------------------------------------

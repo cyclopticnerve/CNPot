@@ -32,6 +32,7 @@ TODO: compare all docstrings to google style
 # DONE: test in/out files with spaces for quoting
 # DONE: test for all strs/paths OUTSIDE project_dir
 
+NEXT: glob pattern to ignore dot files/folders
 # NEXT: (CLI) verbose param combines stdout and stderr from all subprocs
 # where does print() go?
 # NEXT: (CLI) config file is namespaced to allow embedding in other configs

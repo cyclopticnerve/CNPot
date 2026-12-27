@@ -36,6 +36,8 @@ That being said, it is dumb. VERY VERY DUMB!!!
 It doesn't have any filters for inclusion/exclusion, so the best way to use it
 is to set project_dir to you project folder, and add your source folder or
 files to sources.
+If it can't find something (other than project_dir), it will warn you but it
+will keep trying each step using default values.
 """
 
 # ------------------------------------------------------------------------------
@@ -234,15 +236,21 @@ def main(
             sources.remove(src)
             print(_S_WARN_SRC_EXIST.format(src))
 
+        if src.is_file() and not src.suffix.lower() in _L_CLANG_EXTS:
+
+            # pop and warn
+            sources.remove(src)
+            print(_S_WARN_SRC_INVALID.format(src))
+
     # empty list gives no input if sources is once again empty
     # (i.e. popped all non existent)
-    # NB langs is still at least []
-    # if not sources:
-    #     sources = [project_dir]
-
+    # NB gotta give xgettext something
+    if not sources:
+        sources = [project_dir]
+        
     # --------------------------------------------------------------------------
-    # we now have a bare minimum set of sources
-    print(sources)
+    # we now have a bare minimum set of clean sources
+
     # save Path results here
     sources_out: list[Path] = []
 
@@ -265,15 +273,17 @@ def main(
         # if src is file
         elif src.is_file():
 
-            # check ext
-            if src.suffix.lower() in _L_CLANG_EXTS:
+            # update result lang's val
+            sources_out.append(src)
 
-                # update result lang's val
-                sources_out.append(src)
-            else:
+            # # check ext
+            # if src.suffix.lower() in _L_CLANG_EXTS:
 
-                # warn if not in exts
-                print(_S_WARN_SRC_INVALID.format(src))
+            #     # update result lang's val
+            #     sources_out.append(src)
+            # else:
+            #     # warn but do not add
+            #     print(_S_WARN_SRC_INVALID.format(src))
 
     # scrub project_dir
     sources_out = [
@@ -291,6 +301,7 @@ def main(
 
     # point old var to new list
     sources = sources_out
+
 
     # --------------------------------------------------------------------------
     # sanitize langs
@@ -554,9 +565,7 @@ def main(
         p_linguas_file.write_text(s_linguas)
 
         # get cmd
-        cmd = _S_CMD_DESK.format(
-            str(p_po_dir), str(desk_in), str(desk_out)
-        )
+        cmd = _S_CMD_DESK.format(str(p_po_dir), str(desk_in), str(desk_out))
 
         # run cmd
         cmd = shlex.split(cmd)
@@ -564,7 +573,6 @@ def main(
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
             print(e)
-
 
     # DEBUG: print everything for tests
     # NB: i dont know how to join literals and f strings without using +=
@@ -586,5 +594,6 @@ def main(
 
     # all done
     print(s)
+
 
 # -)
