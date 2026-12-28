@@ -199,4 +199,5 @@ hover over all docstrings to check formatting
 
 docstrings: short desk, args, raises, returns, long desc
 
+make github repo pretty (keywords, etc)
 -)

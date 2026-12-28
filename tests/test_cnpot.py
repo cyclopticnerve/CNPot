@@ -22,6 +22,7 @@ time, to keep my laptop from fucking off into low earth orbit. -)
 
 # system imports
 from pathlib import Path
+import shutil
 import sys
 import unittest
 
@@ -329,6 +330,68 @@ class TestCNPot(unittest.TestCase):
                     val,
                     d_out_bad,
                 )
+
+    # --------------------------------------------------------------------------
+    # Test the main function with sensible inputs (first run)
+    # --------------------------------------------------------------------------
+    def test_first(self):
+        """
+        Test the main function with sensible inputs (first run).
+        """
+
+        # context
+        print()
+        print("//////////////////////////////////////////////////////////")
+        print("using sensible inputs (first run)")
+        print("//////////////////////////////////////////////////////////")
+
+        # nuke old folder
+        p_i18n_dir = _P_DIR_PRJ / "i18n"
+        if p_i18n_dir.exists():
+            shutil.rmtree(p_i18n_dir)
+
+        # run with params
+        cnpot.main(
+            _P_DIR_PRJ,
+            [Path("src")],
+            ["es"],
+            "cyclopticnerve@gmail.com",
+            "0.0.1",
+            "bugs.cyclopticnerve@gmail.com",
+            "I18N",
+            Path("src/gui/desktop/template.desktop"),
+            Path("src/gui/desktop/MyProject.desktop"),
+        )
+
+    # --------------------------------------------------------------------------
+    # Test the main function with sensible inputs (next run)
+    # --------------------------------------------------------------------------
+    def test_next(self):
+        """
+        Test the main function with sensible inputs (next run).
+        """
+
+        # FIXME: does not update version number
+        
+        # context
+        print()
+        print("//////////////////////////////////////////////////////////")
+        print("using sensible inputs (next run)")
+        print("//////////////////////////////////////////////////////////")
+
+        # run with params
+        cnpot.main(
+            _P_DIR_PRJ,
+            [Path("src")],
+            ["es"],
+            "cyclopticnerve@gmail.com",
+            "0.0.2",
+            "BUGS.cyclopticnerve@gmail.com",
+            "I18N",
+            Path("src/gui/desktop/template.desktop"),
+            Path("src/gui/desktop/MyProject.desktop"),
+        )
+
 
 
 # ------------------------------------------------------------------------------

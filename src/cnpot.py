@@ -247,7 +247,7 @@ def main(
     # NB gotta give xgettext something
     if not sources:
         sources = [project_dir]
-        
+
     # --------------------------------------------------------------------------
     # we now have a bare minimum set of clean sources
 

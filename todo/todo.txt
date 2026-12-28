@@ -13,7 +13,7 @@ test_cnpot.py
 
  ===============================================================================
 
-unit testing in vscode pane
+FIXME: run 2nd time w/ new version, po not updated
 
 FIXME: xgettext does not like files with spaces-puts unicode in comments
         try from cmd line
