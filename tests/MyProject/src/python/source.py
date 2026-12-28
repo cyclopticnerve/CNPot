@@ -101,6 +101,7 @@ f_str = _("The word '{0}' has {1} characters")
 # f_str = f"There are {1} characters in the word '{0}'"
 print(f_str.format(STRING, LENGTH))
 
+# added for test_next
 print(_("string5"))
 
 # -)

@@ -25,6 +25,8 @@ FIXME: no i18n in cnpot, only tests.MyProject
 # activate venv
 # LANGUAGE=es python3 ./src/python/src/source.py
 
+ui/glade always show comments, even when None/""
+
 TODO use toml instead of json to allow comments in cfg files
 TODO: who has +x/shebang
 TODO: compare all docstrings to google style

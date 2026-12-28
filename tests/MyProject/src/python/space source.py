@@ -10,6 +10,9 @@
 """
 This is a source file that contains all the source code needed to make a source
 file that needs i18n. It also has spaces in the name.
+
+To test this program, do this:
+$ LANGUAGE=es ./'space source.py'
 """
 
 # ------------------------------------------------------------------------------
@@ -97,5 +100,8 @@ f_str = _("The word '{0}' has {1} characters")
 # In other lang
 # f_str = f"There are {1} characters in the word '{0}'"
 print(f_str.format(STRING, LENGTH))
+
+# added for test_next
+print(_("string5"))
 
 # -)

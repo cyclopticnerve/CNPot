@@ -90,7 +90,7 @@ class TestCNPot(unittest.TestCase):
             _P_DIR_PRJ,  # absolute
             #
             # bad Paths
-            Path("cnpot.json"),  # relative
+            Path("myproject.json"),  # relative
             _P_DIR_PRJ / "foo",  # absolute
         ]:
 
@@ -251,9 +251,9 @@ class TestCNPot(unittest.TestCase):
         for val in [
             None,  # ignore
             Path("src"),  # dir, warn, None
-            Path("src/gui/desktop/CNPot.desktop"),  # rel ok
-            _P_DIR_PRJ / "tests/CNPot.desktop",  # abs ok
-            Path("src/gui/desktop/CNPot.ui"),  # wrong type
+            Path("src/gui/desktop/MyProject.desktop"),  # rel ok
+            _P_DIR_PRJ / "tests/MyProject.desktop",  # abs ok
+            Path("src/gui/desktop/MyProject.ui"),  # wrong type
         ]:
 
             # context
@@ -280,7 +280,7 @@ class TestCNPot(unittest.TestCase):
         # test each input against good/bad output
 
         # good desk_out
-        d_out_good = Path("src/gui/desktop/CNPot.desktop")
+        d_out_good = Path("src/gui/desktop/MyProject.desktop")
 
         # bad desk_out
         d_out_bad = None
@@ -372,7 +372,7 @@ class TestCNPot(unittest.TestCase):
         """
 
         # FIXME: does not update version number
-        
+
         # context
         print()
         print("//////////////////////////////////////////////////////////")
