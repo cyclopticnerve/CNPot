@@ -59,6 +59,9 @@ from typing import Final
 # Constants
 # ------------------------------------------------------------------------------
 
+# debug mode
+_B_DEBUG = False
+
 # fixed strings
 _S_ENCODING: Final[str] = "UTF-8"
 _S_GLOB_PO: Final[str] = "**/*.po"
@@ -116,7 +119,6 @@ _S_CMD_EXTRACT: Final[str] = (
     "{}"  # comments possibly, or empty string
 )
 # NB: format params are p_file_pot, p_file_po, lang
-# _S_CMD_INIT: Final[str] = 'msginit -i "{}" -o "{}" -l {} --no-translator'
 _S_CMD_INIT: Final[str] = (
     "msginit "
     "-i "
@@ -136,14 +138,12 @@ _S_CMD_UPDATE: Final[str] = (
     "'{}' "  # p_file_po
     "'{}'"  # p_file_pot
 )
-# _S_CMD_FMT: Final[str] = 'msgfmt -o "{}" "{}"'
 _S_CMD_FMT: Final[str] = (
     "msgfmt "
     "-o "
     "'{}' "  # p_file_mo
     "'{}'"  # p_file_po
 )
-# _S_CMD_DESK: Final[str] = 'msgfmt --desktop -d "{}" --template="{}" -o "{}"'
 _S_CMD_DESK: Final[str] = (
     "msgfmt "
     "--desktop "
@@ -163,7 +163,6 @@ _R_CHARSET_SCH: Final[str] = (
 )
 _R_CHARSET_REP: Final[str] = r"\g<1>{}\g<3>"
 _R_CHARSET_FLAGS: Final[re.RegexFlag] = re.M
-
 
 # ------------------------------------------------------------------------------
 # Public functions
@@ -214,7 +213,8 @@ def main(
         bugs: An email address or website to report translation bugs.
         comments: A string to mark comments as relevant to a translation. This
             can be a value of None (no comments), "" (all comments), or a
-            string to search for in the comments. (default: None)
+            string to search for in the comments. Only applies to Python files.
+            (default: None)
         desk_in: The Path to the template .desktop file. (default: None)
         desk_out: The Path to the translated .desktop file. This file is
             created if it does not exist, and overwritten if it does.
@@ -598,24 +598,25 @@ def main(
         except subprocess.CalledProcessError as e:
             print(e)
 
-    # DEBUG: print everything for tests
+    # print everything for tests
     # NB: i dont know how to join literals and f strings without using +=
     # may Bob and FSM forgive me
-    s = "\n"
-    s += "******************************************************************\n"
-    s += f"Project directory: {project_dir}\n"
-    s += "Sources:\n"
-    s += pformat(sources) + "\n"
-    s += "Languages:\n"
-    s += pformat(langs) + "\n"
-    s += f"Copyright holder: {copyright_holder}\n"
-    s += f"Version: {version}\n"
-    s += f"Bugs: {bugs}\n"
-    s += f"Comments: '{comments}'\n"
-    s += f"Desktop input: {desk_in}\n"
-    s += f"Desktop output: {desk_out}\n"
-    s += "******************************************************************\n"
-    print(s)
+    if _B_DEBUG:
+        s = "\n"
+        s += "**************************************************************\n"
+        s += f"Project directory: {project_dir}\n"
+        s += "Sources:\n"
+        s += pformat(sources) + "\n"
+        s += "Languages:\n"
+        s += pformat(langs) + "\n"
+        s += f"Copyright holder: {copyright_holder}\n"
+        s += f"Version: {version}\n"
+        s += f"Bugs: {bugs}\n"
+        s += f"Comments: '{comments}'\n"
+        s += f"Desktop input: {desk_in}\n"
+        s += f"Desktop output: {desk_out}\n"
+        s += "**************************************************************\n"
+        print(s)
 
 
 # This comment intentionally left blank.

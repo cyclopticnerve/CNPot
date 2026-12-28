@@ -178,15 +178,15 @@ merge: ?
     short desc matches comment block
     last line of long desc ends w/ a period
 
-TODO: header/footer
-TODO: import order
-TODO: mark private w/ _ / Final[type]
-TODO: types for vars and params
-TODO: param defaults
-TODO: all strings at top
-TODO: check all vars/constants are ued more than once
-TODO: unit tests
-TODO: docstrings (short desc, args, returns, raises, long desc)
+header/footer
+import order
+mark private w/ _ / Final[type]
+types for vars and params
+param defaults
+all strings at top
+check all vars/constants are ued more than once
+unit tests
+docstrings (short desc, args, returns, raises, long desc)
 
 DO THESE LAST!!!
 1: ctrl+s to format
