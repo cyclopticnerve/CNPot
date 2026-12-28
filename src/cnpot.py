@@ -24,20 +24,23 @@ are:
 3: Create human language files, if they do not already exist
 4: Update all human language files, if any source code has changed
 5: < Translate > (no my yob)
-6: Compile human-readable files to T-1000 files
-7: Make a .desktop file if we need one (GOO-E)
+6: Compile human-readable files to T-1000 files (.mo files)
+7: Make a .desktop file if we need one (GOO-e)
 
 The main function is also non-destructive, so you can run it repeatedly without
 affecting existing files.
 
 All of this is done in a single, top-level function.
 
-That being said, it is dumb. VERY VERY DUMB!!!
-It doesn't have any filters for inclusion/exclusion, so the best way to use it
-is to set project_dir to you project folder, and add your source folder or
-files to sources.
-If it can't find something (other than project_dir), it will warn you but it
-will keep trying each step using default values.
+There aren't any filters for exclusion, so the best way to avoid scanning your
+.venv folder every time, it to use it like this:
+1. Set project_dir to you project folder.
+2. Add sources
+    -. If your source files are in a subdirectory, add that folder to sources.
+    -. If your files are in the top level, add them individually to sources.
+
+If the function can't find something (other than project_dir), it will warn you
+but it will keep trying each step using default values.
 """
 
 # ------------------------------------------------------------------------------
@@ -98,8 +101,61 @@ _S_WARN_YES_IN_NO_OUT: Final[str] = (
     "Warning: desk_in is valid, but desk_out is not valid"
 )
 
+# commands
+_S_CMD_EXTRACT: Final[str] = (
+    "xgettext "
+    "--directory='{}' "  # project_dir
+    "--output='{}' "  # p_file_pot
+    # NB: always use (and document)
+    "--keyword=_p:1,2 "
+    "--sort-by-file "
+    "--copyright-holder={} "  # copyright_holder
+    "--package-name={} "  # project_dir.name
+    "--package-version={} "  # version
+    "--msgid-bugs-address={} "  # bugs
+    "{}"  # comments possibly, or empty string
+)
+# NB: format params are p_file_pot, p_file_po, lang
+# _S_CMD_INIT: Final[str] = 'msginit -i "{}" -o "{}" -l {} --no-translator'
+_S_CMD_INIT: Final[str] = (
+    "msginit "
+    "-i "
+    "'{}' "  # p_file_pot
+    "-o "
+    "'{}' "  # p_file_po
+    "-l "
+    "{} "  # lang
+    "--no-translator"
+)
+_S_CMD_UPDATE: Final[str] = (
+    "msgmerge "
+    "--update "
+    "--previous "
+    "--backup=none "
+    "--sort-by-file "
+    "'{}' "  # p_file_po
+    "'{}'"  # p_file_pot
+)
+# _S_CMD_FMT: Final[str] = 'msgfmt -o "{}" "{}"'
+_S_CMD_FMT: Final[str] = (
+    "msgfmt "
+    "-o "
+    "'{}' "  # p_file_mo
+    "'{}'"  # p_file_po
+)
+# _S_CMD_DESK: Final[str] = 'msgfmt --desktop -d "{}" --template="{}" -o "{}"'
+_S_CMD_DESK: Final[str] = (
+    "msgfmt "
+    "--desktop "
+    "-d "
+    "'{}' "  # p_dir_po
+    "--template='{}' "  # desk_in
+    "-o "
+    "'{}'"  # desk_out
+)
+
 # file exts
-_L_CLANG_EXTS: Final[list[str]] = [".py", ".glade", ".ui"]
+L_EXT_CLANGS: Final[list[str]] = [".py", ".glade", ".ui"]
 
 # regex stuff
 _R_CHARSET_SCH: Final[str] = (
@@ -108,36 +164,14 @@ _R_CHARSET_SCH: Final[str] = (
 _R_CHARSET_REP: Final[str] = r"\g<1>{}\g<3>"
 _R_CHARSET_FLAGS: Final[re.RegexFlag] = re.M
 
-# commands
-_S_CMD_EXTRACT: Final[str] = (
-    "xgettext "
-    '--directory="{}" '
-    '--output="{}" '
-    # TODO: always use (and document)
-    "--keyword=_p:1,2 "
-    "--sort-by-file "
-    "--copyright-holder={} "
-    "--package-name={} "
-    "--package-version={} "
-    "--msgid-bugs-address={} "
-    "{}"  # comments possibly, or empty string
-)
-_S_CMD_INIT: Final[str] = 'msginit -i "{}" -o "{}" -l {} --no-translator'
-_S_CMD_UPDATE: Final[str] = (
-    "msgmerge "
-    "--update "
-    "--previous "
-    "--backup=none "
-    "--sort-by-file "
-    '"{}" '
-    '"{}"'
-)
-_S_CMD_FMT: Final[str] = 'msgfmt -o "{}" "{}"'
-_S_CMD_DESK: Final[str] = 'msgfmt --desktop -d "{}" --template="{}" -o "{}"'
-
 
 # ------------------------------------------------------------------------------
 # Public functions
+# ------------------------------------------------------------------------------
+
+
+# ------------------------------------------------------------------------------
+# Do all the steps to make i18n
 # ------------------------------------------------------------------------------
 def main(
     #
@@ -167,14 +201,14 @@ def main(
 
     Args:
         project_dir: The Path to the project directory. This Path must be
-            absolute, it must be a directory, and it must exist.
+            absolute, it must exist, and it must be a directory.
         sources: A list of Paths to search for source files. These items can be
             relative to project_dir, or absolute. They can also be folders or
             files. If this list is empty, scan all of **project_dir**.
         langs: A list of language codes to use for translations. To add a new
             translation language, add it to this list. This list is only used
-            to add new translation files, all existing files will always be
-            updated/compiled.
+            to add new translation files. All existing files will always be
+            updated/compiled, and no files will be removed.
         copyright_holder: The name to use in the header of .pot/.po files.
         version: The project's version number, as a string.
         bugs: An email address or website to report translation bugs.
@@ -183,19 +217,22 @@ def main(
             string to search for in the comments. (default: None)
         desk_in: The Path to the template .desktop file. (default: None)
         desk_out: The Path to the translated .desktop file. This file is
-            created if it does not exist, and overwritten if it does. (default:
-            None)
+            created if it does not exist, and overwritten if it does.
+            (default: None)
 
     Raises:
-        IOError: If project_dir is not absolute, is not a directory, or does
-            not exist.
+        IOError: If project_dir is not absolute, does not exist, or is not a
+            directory.
 
     This function does all the work to scrape strings from the source code,
     produce a PO Template, and compile translated .po files into .mo files.
-    Nine out of ten times you run this function, the only thing that changes is
-    the version number (and sometimes a new language). You can call this
-    function from another function that only takes those two parameters, and
-    uses fixed values for all the others.
+    You should run this function when:
+    - The source code has changed (strings were added/edited/removed).
+    - An existing .po file has updated translations.
+    - A source file has been created/deleted (make sure sources is updated).
+    - The version number has changed.
+    - A new language has been added.
+
     """
 
     # --------------------------------------------------------------------------
@@ -236,7 +273,8 @@ def main(
             sources.remove(src)
             print(_S_WARN_SRC_EXIST.format(src))
 
-        if src.is_file() and not src.suffix.lower() in _L_CLANG_EXTS:
+        # NB: fall through for non-existent files, but is_file() will fail
+        if src.is_file() and not src.suffix.lower() in L_EXT_CLANGS:
 
             # pop and warn
             sources.remove(src)
@@ -252,7 +290,7 @@ def main(
     # we now have a bare minimum set of clean sources
 
     # save Path results here
-    sources_out: list[Path] = []
+    l_path_sources: list[Path] = []
 
     # for each item in sources
     for src in sources:
@@ -261,47 +299,38 @@ def main(
         if src.is_dir():
 
             # for each extension
-            for ext in _L_CLANG_EXTS:
+            for ext in L_EXT_CLANGS:
 
                 # get matching files and add to list
-                glob_str = _S_GLOB_EXT.format(ext)
-                glob_res = list(src.glob(glob_str, case_sensitive=False))
+                s_glob_sch = _S_GLOB_EXT.format(ext)
+                s_glob_res = list(src.glob(s_glob_sch, case_sensitive=False))
 
                 # update result lang's val
-                sources_out.extend(glob_res)
+                l_path_sources.extend(s_glob_res)
 
         # if src is file
         elif src.is_file():
 
             # update result lang's val
-            sources_out.append(src)
-
-            # # check ext
-            # if src.suffix.lower() in _L_CLANG_EXTS:
-
-            #     # update result lang's val
-            #     sources_out.append(src)
-            # else:
-            #     # warn but do not add
-            #     print(_S_WARN_SRC_INVALID.format(src))
+            l_path_sources.append(src)
 
     # scrub project_dir
-    sources_out = [
+    # NB: this gives us shorter path names for cmd and locations in .pot/.po
+    l_path_sources = [
         (
             src.relative_to(project_dir)
             if src.is_relative_to(project_dir)
             else src
         )
-        for src in sources_out
+        for src in l_path_sources
     ]
 
     # remove duplicate Paths from res list
     # "once again, for the second time!" - AvE
-    sources_out = list(set(sources_out))
+    l_path_sources = list(set(l_path_sources))
 
     # point old var to new list
-    sources = sources_out
-
+    sources = l_path_sources
 
     # --------------------------------------------------------------------------
     # sanitize langs
@@ -316,7 +345,7 @@ def main(
     # sanitize meta
     # --------------------------------------------------------------------------
 
-    # Nothing to do
+    # nothing to do
 
     # --------------------------------------------------------------------------
     # sanitize comments
@@ -386,26 +415,28 @@ def main(
     # filesystem housekeeping
     # --------------------------------------------------------------------------
 
-    # get file structure
-    p_i18n_dir = project_dir / _S_DIR_I18N
-    p_locales_dir = p_i18n_dir / _S_DIR_LOCALES
-    p_po_dir = p_i18n_dir / _S_DIR_PO
+    # get dir structure
+    p_dir_i18n = project_dir / _S_DIR_I18N
+    p_dir_locales = p_dir_i18n / _S_DIR_LOCALES
+    p_dir_po = p_dir_i18n / _S_DIR_PO
 
     # make dir structure
-    p_i18n_dir.mkdir(exist_ok=True)
-    p_locales_dir.mkdir(exist_ok=True)
-    p_po_dir.mkdir(exist_ok=True)
+    p_dir_i18n.mkdir(exist_ok=True)
+    p_dir_locales.mkdir(parents=True, exist_ok=True)
+    p_dir_po.mkdir(parents=True, exist_ok=True)
 
     # --------------------------------------------------------------------------
     # Get pot file (required for steps 2, 3, 4)
     # --------------------------------------------------------------------------
 
     # this is used a lot (steps 2, 3, 4)
-    p_pot_file = p_i18n_dir / _S_FILE_POT.format(project_dir.name)
+    p_file_pot = p_dir_i18n / _S_FILE_POT.format(project_dir.name)
 
     # --------------------------------------------------------------------------
     # NB: step 1 is source code
     # --------------------------------------------------------------------------
+
+    # nothing to do
 
     # --------------------------------------------------------------------------
     # 2. extract (run xgettext to produce a .pot file)
@@ -414,15 +445,13 @@ def main(
     # format cmd
     cmd = _S_CMD_EXTRACT.format(
         str(project_dir),
-        str(p_pot_file),
+        str(p_file_pot),
         copyright_holder,
         project_dir.name,
         version,
         bugs,
         comments,
     )
-
-    # --------------------------------------------------------------------------
 
     # make source list into strings and quote them
     s_sources = [f"'{str(src)}'" for src in sources]
@@ -449,18 +478,17 @@ def main(
     # edit files with a text editor.
     # the easiest way to fix this is just set the charset to 'UTF-8' in the pot
     # file.
-    # TODO: this can be done by adding '.UTF-8' to the lang code
 
-    # fix charset in pot
-    if p_pot_file.exists():
-        text = p_pot_file.read_text()
+    # fix charset in pot using a simple sub
+    if p_file_pot.exists():
+        text = p_file_pot.read_text()
         text = re.sub(
             _R_CHARSET_SCH,
             _R_CHARSET_REP.format(_S_ENCODING),
             text,
             flags=_R_CHARSET_FLAGS,
         )
-        p_pot_file.write_text(text)
+        p_file_pot.write_text(text)
 
     # --------------------------------------------------------------------------
     # 3. init (create po files)
@@ -472,18 +500,14 @@ def main(
     for lang in langs:
 
         # get path to lang po
-        p_file_po = p_po_dir / _S_FILE_PO.format(lang)
+        p_file_po = p_dir_po / _S_FILE_PO.format(lang)
 
         # ignore existing files (wait for update)
         if p_file_po.exists():
             continue
 
-        # get cmd
-        cmd = _S_CMD_INIT.format(
-            str(p_pot_file),
-            str(p_file_po),
-            lang,
-        )
+        # format cmd
+        cmd = _S_CMD_INIT.format(str(p_file_pot), str(p_file_po), lang)
 
         # run cmd
         cmd = shlex.split(cmd)
@@ -497,7 +521,7 @@ def main(
     # --------------------------------------------------------------------------
 
     # NB: must be done AFTER init, in case we added a new lang
-    l_path_pos = list(p_po_dir.glob(_S_GLOB_PO, case_sensitive=False))
+    l_path_pos = list(p_dir_po.glob(_S_GLOB_PO, case_sensitive=False))
 
     # --------------------------------------------------------------------------
     # 4. update
@@ -506,8 +530,8 @@ def main(
     # run update for each file separately
     for p_file_po in l_path_pos:
 
-        # get cmd
-        cmd = _S_CMD_UPDATE.format(str(p_file_po), str(p_pot_file))
+        # format cmd
+        cmd = _S_CMD_UPDATE.format(str(p_file_po), str(p_file_pot))
 
         # run cmd
         cmd = shlex.split(cmd)
@@ -520,24 +544,24 @@ def main(
     # NB: step #5 is translate
     # --------------------------------------------------------------------------
 
-    # Nothing to do
+    # nothing to do
 
     # --------------------------------------------------------------------------
-    # 6. Compile
+    # 6. compile
     # --------------------------------------------------------------------------
 
     # the mo file format (<project_dir.name>.mo)
-    p_mo_file = _S_FILE_MO.format(project_dir.name)
+    p_file_mo = _S_FILE_MO.format(project_dir.name)
 
     # run update for each file separately
     for p_file_po in l_path_pos:
 
         # get output location
-        p_dir_mo = p_locales_dir / _S_DIR_MO.format(p_file_po.stem)
+        p_dir_mo = p_dir_locales / _S_DIR_MO.format(p_file_po.stem)
         p_dir_mo.mkdir(parents=True, exist_ok=True)
-        p_file_mo = p_dir_mo / p_mo_file
+        p_file_mo = p_dir_mo / p_file_mo
 
-        # get cmd
+        # format cmd
         cmd = _S_CMD_FMT.format(str(p_file_mo), str(p_file_po))
 
         # run cmd
@@ -552,7 +576,7 @@ def main(
     # ----------------------------------------------------------------------
 
     # get location of linguas file
-    p_linguas_file = p_po_dir / _S_FILE_LINGUAS
+    p_file_linguas = p_dir_po / _S_FILE_LINGUAS
 
     # check if we want to do this
     if desk_in and desk_out:
@@ -562,10 +586,10 @@ def main(
         # edit besides the charset in the .pot file
         l_po_lang = [p_file_po.stem for p_file_po in l_path_pos]
         s_linguas = " ".join(l_po_lang)
-        p_linguas_file.write_text(s_linguas)
+        p_file_linguas.write_text(s_linguas)
 
-        # get cmd
-        cmd = _S_CMD_DESK.format(str(p_po_dir), str(desk_in), str(desk_out))
+        # format cmd
+        cmd = _S_CMD_DESK.format(str(p_dir_po), str(desk_in), str(desk_out))
 
         # run cmd
         cmd = shlex.split(cmd)
@@ -591,9 +615,9 @@ def main(
     s += f"Desktop input: {desk_in}\n"
     s += f"Desktop output: {desk_out}\n"
     s += "******************************************************************\n"
-
-    # all done
     print(s)
 
+
+# This comment intentionally left blank.
 
 # -)

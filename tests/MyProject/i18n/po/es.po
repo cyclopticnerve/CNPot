@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MyProject 0.0.1\n"
-"Report-Msgid-Bugs-To: BUGS.cyclopticnerve@gmail.com\n"
-"POT-Creation-Date: 2026-12-27 19:02-0500\n"
-"PO-Revision-Date: 2026-12-27 18:43-0500\n"
+"Report-Msgid-Bugs-To: bugs\n"
+"POT-Creation-Date: 2026-12-27 20:58-0500\n"
+"PO-Revision-Date: 2026-12-27 20:58-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: es\n"
@@ -41,59 +41,45 @@ msgstr ""
 msgid "string3"
 msgstr ""
 
-#. I18N:
-#. I18N: shows when tag = "I18N:"
-#. the empty line above is ignored
-#. this line has no tag, but it also appears in the pot file
 #: src/python/source.py:57
 msgid "string4"
 msgstr ""
 
-#. I18N: format param '{}' is the number of items the user has
-#. plural_str = t.ngettext("I have {} item", "I have {} items", N)
-#. NB: optional, see top of file
-#: src/python/source.py:76 ⁨src/python/space source.py⁩:73
+#: src/python/source.py:76 ⁨src/python/space source.py⁩:76
 msgid "I have {} item"
 msgid_plural "I have {} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#. I18N: non-integer single
-#: src/python/source.py:84 ⁨src/python/space source.py⁩:81
+#: src/python/source.py:84 ⁨src/python/space source.py⁩:84
 msgid "One item"
 msgstr ""
 
-#. I18N: format param '{}' is the number of items the user has
-#: src/python/source.py:86 ⁨src/python/space source.py⁩:83
+#: src/python/source.py:86 ⁨src/python/space source.py⁩:86
 msgid "{} items"
 msgstr ""
 
-#. I18N: param '{0}' is the string(str) and param '{1}' is the length(int)
-#: src/python/source.py:99 ⁨src/python/space source.py⁩:96
+#: src/python/source.py:99 ⁨src/python/space source.py⁩:99
 #, python-brace-format
 msgid "The word '{0}' has {1} characters"
 msgstr ""
 
-#: src/python/source.py:104
+#: src/python/source.py:105 ⁨src/python/space source.py⁩:105
 msgid "string5"
-msgstr "Numero 5"
+msgstr ""
 
-#: ⁨src/python/space source.py⁩:24
+#: ⁨src/python/space source.py⁩:27
 msgid "space string1"
 msgstr ""
 
-#: ⁨src/python/space source.py⁩:28
+#: ⁨src/python/space source.py⁩:31
 msgid "space string2"
 msgstr ""
 
-#: ⁨src/python/space source.py⁩:45
+#: ⁨src/python/space source.py⁩:48
 msgid "space string3"
 msgstr ""
 
-#. I18N:
-#. I18N: shows when tag = "I18N:"
-#. the empty line above is ignored
-#. this line has no tag, but it also appears in the pot file
-#: ⁨src/python/space source.py⁩:54
+#: ⁨src/python/space source.py⁩:57
 msgid "space string4"
 msgstr ""

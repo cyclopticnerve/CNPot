@@ -4,57 +4,41 @@ README.md
 pyproject.toml
     check version/short desc after bake
     do we need package dirs/self install?
-develop.py
-    NEXT: get name_venv/FILE_REQS from cfg instead of dunders?
 pyplate
     both need work
-test_cnpot.py
-    need a completely separate project to test in
 
- ===============================================================================
+================================================================================
 
-FIXME: run 2nd time w/ new version, po not updated
-
+FIXME: test_next po version not updated
 FIXME: xgettext does not like files with spaces-puts unicode in comments
         try from cmd line
-FIXME: github
-FIXME: no i18n in cnpot, only tests.MyProject
-#FIXME: path.read_text/path.write_text()
-# FIXME: test using:
+FIXME: .pot charset is wishy-washy
 
-# activate venv
-# LANGUAGE=es python3 ./src/python/src/source.py
-
-ui/glade always show comments, even when None/""
-
-TODO use toml instead of json to allow comments in cfg files
+TODO: ui/glade always show comments, even when None/""
+TODO: charset can be fixed by adding .UTF-8 to lang name
+TODO: use toml instead of json to allow comments in cfg files
 TODO: who has +x/shebang
 TODO: compare all docstrings to google style
-
-# DONE: test in/out files with spaces for quoting
-# DONE: test for all strs/paths OUTSIDE project_dir
-
-NEXT: glob pattern to ignore dot files/folders
-# NEXT: (CLI) verbose param combines stdout and stderr from all subprocs
-# where does print() go?
-# NEXT: (CLI) config file is namespaced to allow embedding in other configs
-
-
 TODO: if no sources or only blank, use cwd?
-    # TODO: none exist, empty list, all or None?
-    # TODO: should we do this? user went to the trouble to explicitly set
-    # an empty string in a list, maybe they WANT Path("")?
+TODO: none exist, empty list, all or None?
+TODO: should we do this? user went to the trouble to explicitly set
+        an empty string in a list, maybe they WANT Path("")?
+TODO: empty val here could be used as all [project_dir] or none (comment it)
+TODO: make pylance "not used" a problem
 
-    # TODO: empty val here could be used as all [project_dir] or none
-    # (comment it)
+NEXT: sanitize meta (so far only empty bus is an issue)
+NEXT: get develop.py name_venv/FILE_REQS from cfg instead of dunders?
+NEXT: if desk_in and desk_out is None, use
+        "project_dir/i18n/project_dir.desktop"
+        warn or create default? or both? (i.e. warn/say "creating")
+        use project_dir/i18n/project_dir.desktop
+NEXT: remove any po/mo files not in langs
+NEXT: remove unsupported langs (in init)
+NEXT: glob pattern to ignore dot files/folders
+NEXT: (CLI) verbose param combines stdout and stderr from all subprocs
+        where does print() go?
+NEXT: (CLI) config file is namespaced to allow embedding in other configs
 
-# TODO: warn or create default? or both? (i.e. warn/say "creating")
-# NB: use project_dir/i18n/project_dir.desktop
+DONE: test in/out files with spaces for quoting
+DONE: test for all strs/paths OUTSIDE project_dir
 
-# NEXT: if desk_in and desk_out is None, use
-"project_dir/i18n/project_dir.desktop"
-
-# NEXT: remove any po/mo files not in langs
-# NEXT: remove unsupported langs (in init)
-
-make pylance "not used" a problem

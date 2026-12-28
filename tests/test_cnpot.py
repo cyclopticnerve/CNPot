@@ -36,7 +36,7 @@ sys.path.insert(0, str(_P_DIR_SRC))
 import cnpot  # pylint: disable=wrong-import-position
 
 # ------------------------------------------------------------------------------
-# Globals
+# Constants
 # ------------------------------------------------------------------------------
 
 # This is the only project_dir that is valid
@@ -280,10 +280,10 @@ class TestCNPot(unittest.TestCase):
         # test each input against good/bad output
 
         # good desk_out
-        d_out_good = Path("src/gui/desktop/MyProject.desktop")
+        p_out_good = Path("src/gui/desktop/MyProject.desktop")
 
         # bad desk_out
-        d_out_bad = None
+        p_out_bad = None
 
         # desk_in good/bad
         for val in [Path("src/gui/desktop/template.desktop"), None]:
@@ -295,7 +295,7 @@ class TestCNPot(unittest.TestCase):
                 print()
                 print("//////////////////////////////////////////////////////")
                 print(f"using desk_in: {val}")
-                print(f"using desk_out: {d_out_good}")
+                print(f"using desk_out: {p_out_good}")
                 print("//////////////////////////////////////////////////////")
 
                 # do either 1/1 or 0/1
@@ -308,14 +308,14 @@ class TestCNPot(unittest.TestCase):
                     "bugs",
                     None,
                     val,
-                    d_out_good,
+                    p_out_good,
                 )
 
                 # context
                 print()
                 print("//////////////////////////////////////////////////////")
                 print(f"using desk_in: {val}")
-                print(f"using desk_out: {d_out_bad}")
+                print(f"using desk_out: {p_out_bad}")
                 print("//////////////////////////////////////////////////////")
 
                 # do either 1/0 or 0/0
@@ -328,7 +328,7 @@ class TestCNPot(unittest.TestCase):
                     "bugs",
                     None,
                     val,
-                    d_out_bad,
+                    p_out_bad,
                 )
 
     # --------------------------------------------------------------------------
@@ -346,9 +346,9 @@ class TestCNPot(unittest.TestCase):
         print("//////////////////////////////////////////////////////////")
 
         # nuke old folder
-        p_i18n_dir = _P_DIR_PRJ / "i18n"
-        if p_i18n_dir.exists():
-            shutil.rmtree(p_i18n_dir)
+        p_dir_i18n = _P_DIR_PRJ / "i18n"
+        if p_dir_i18n.exists():
+            shutil.rmtree(p_dir_i18n)
 
         # run with params
         cnpot.main(
@@ -369,9 +369,11 @@ class TestCNPot(unittest.TestCase):
     def test_next(self):
         """
         Test the main function with sensible inputs (next run).
-        """
 
-        # FIXME: does not update version number
+        Generally the only values that change between runs is langs and
+        version. You would also run it if an existing translation file changes,
+        or source code changes are made.
+        """
 
         # context
         print()
@@ -383,7 +385,7 @@ class TestCNPot(unittest.TestCase):
         cnpot.main(
             _P_DIR_PRJ,
             [Path("src")],
-            ["es"],
+            ["es", "de"],
             "cyclopticnerve@gmail.com",
             "0.0.2",
             "BUGS.cyclopticnerve@gmail.com",
@@ -401,5 +403,7 @@ if __name__ == "__main__":
 
     # run the main function
     unittest.main()
+
+# In ten years, there will be no sit-down restaurants in America.
 
 # -)
