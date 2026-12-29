@@ -43,6 +43,7 @@
         "obvs",
         "pipenv",
         "Pipfile",
+        "potpy",
         "pybuilder",
         "pycache",
         "pyenv",

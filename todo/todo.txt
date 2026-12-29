@@ -6,11 +6,15 @@ pyproject.toml
     do we need package dirs/self install?
 pyplate
     both need work
+    set version/short desk/keywords/etc in project.json
 
+misc
+    project.txt - clean up
+    cnpot.json - for cli
+    office -
+    
 ================================================================================
 
-FIXME: test_next po version not updated
-        this needs a text replacement in update (for each file)
 FIXME: xgettext does not like files with spaces
         puts unicode in comments/sets all to UTF-8
         try from cmd line
@@ -37,4 +41,5 @@ DONE: none exist, empty list, all or None?
 DONE: who has +x/shebang
 DONE: compare all docstrings to google style
 DONE: ui/glade always show comments, even when None/""
+DONE: test_next po version not updated
 

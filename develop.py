@@ -44,14 +44,20 @@ _S_MSG_PASS: Final[str] = "Pass"
 _S_MSG_FAIL: Final[str] = "Fail"
 
 # commands
-# NB: format params are _P_DIR_PRJ and _S_NAME_VENV
-_S_CMD_VENV: Final[str] = "cd {};python3 -m ven {}"
-# NB: format params are _P_DIR_PRJ, _S_NAME_VENV, and _S_FILE_REQS
-_S_CMD_REQS: Final[str] = (
-    "cd {};. {}/bin/activate;python3 -m pip install -r {}"
+_S_CMD_VENV: Final[str] = (
+    "cd {};"  # _P_DIR_PRJ
+    "python3 -m ven {}"  # _S_NAME_VENV
 )
-# NB: format params are _P_DIR_PRJ and _S_NAME_VENV
-_S_CMD_SELF: Final[str] = "cd {};. {}/bin/activate;python3 -m pip install -e ."
+_S_CMD_REQS: Final[str] = (
+    "cd {};"  # _P_DIR_PRJ
+    ". {}/bin/activate;"  # _S_NAME_VENV
+    "python3 -m pip install -r {}"  # _S_FILE_REQS
+)
+_S_CMD_SELF: Final[str] = (
+    "cd {};"  # _P_DIR_PRJ
+    ". {}/bin/activate;"  # _S_NAME_VENV
+    "python3 -m pip install -e ."
+)
 
 # ------------------------------------------------------------------------------
 # Public methods
@@ -69,8 +75,13 @@ def main():
     its own venv.
     """
 
+    # make venv folder
     _do_command(_S_MSG_VENV, _S_CMD_VENV)
+
+    # install reqs
     _do_command(_S_MSG_REQS, _S_CMD_REQS)
+
+    # install self
     _do_command(_S_MSG_SELF, _S_CMD_SELF)
 
 # ------------------------------------------------------------------------------

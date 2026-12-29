@@ -7,7 +7,8 @@
 # ------------------------------------------------------------------------------
 
 """
-Like Babel, but terrible! (c)(r)(sm)(tm)
+Like [Babel](https://babel.pocoo.org/en/latest/
+"https://babel.pocoo.org/en/latest/"), but terrible!
 
 This is a (minimal?) implementation of all steps required for the
 internationalization of your project. It handles .py, .glade, .ui, and .desktop
@@ -21,11 +22,11 @@ are:
 
 1. < Write source code > (no my yob)
 2. Extract translatable strings out of source code
-3: Create human language files, if they do not already exist
-4: Update all human language files, if any source code has changed
-5: < Translate > (no my yob)
-6: Compile human-readable files to T-1000 files (.mo files)
-7: Make a .desktop file if we need one (GOO-e)
+3. Create human language files, if they do not already exist
+4. Update all human language files, if any source code has changed
+5. < Translate > (no my yob)
+6. Compile human-readable (.po) files to computer (.mo) files
+7. Make a .desktop file if we need one (GOO-e)
 
 The main function is also non-destructive, so you can run it repeatedly without
 affecting existing files.
@@ -33,11 +34,11 @@ affecting existing files.
 All of this is done in a single, top-level function.
 
 There aren't any filters for exclusion, so the best way to avoid scanning your
-.venv folder every time, it to use it like this:
+.venv folder every time, is to use it like this:
 1. Set project_dir to you project folder.
-2. Add sources
-    -. If your source files are in a subdirectory, add that folder to sources.
-    -. If your files are in the top level, add them individually to sources.
+2. Add sources:
+    - If your source files are in a subdirectory, add that folder to sources.
+    - If your files are in the top level, add them individually to sources.
 
 If the function can't find something (other than project_dir), it will warn you
 but it will keep trying each step using default values.
@@ -163,6 +164,11 @@ _R_CHARSET_SCH: Final[str] = (
 )
 _R_CHARSET_REP: Final[str] = r"\g<1>{}\g<3>"
 _R_CHARSET_FLAGS: Final[re.RegexFlag] = re.M
+_R_VERSION_SCH: Final[str] = (
+    r"^(\"Project-Id-Version: )(.* )(.*)(\\n\")$"
+)
+_R_VERSION_REP: Final[str] = r"\g<1>\g<2>{}\g<4>"
+_R_VERSION_FLAGS: Final[re.RegexFlag] = re.M
 
 # ------------------------------------------------------------------------------
 # Public functions
@@ -481,14 +487,14 @@ def main(
 
     # fix charset in pot using a simple sub
     if p_file_pot.exists():
-        text = p_file_pot.read_text()
-        text = re.sub(
+        s_text = p_file_pot.read_text()
+        s_text = re.sub(
             _R_CHARSET_SCH,
             _R_CHARSET_REP.format(_S_ENCODING),
-            text,
+            s_text,
             flags=_R_CHARSET_FLAGS,
         )
-        p_file_pot.write_text(text)
+        p_file_pot.write_text(s_text)
 
     # --------------------------------------------------------------------------
     # 3. init (create po files)
@@ -539,6 +545,19 @@ def main(
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
             print(e)
+
+        # ----------------------------------------------------------------------
+        # NB: here is another issue. msgmerge does not update the product
+        # version number in the po files. so we do it manually I GUESS!?!?
+        # update version number
+        s_text = p_file_po.read_text()
+        s_text = re.sub(
+            _R_VERSION_SCH,
+            _R_VERSION_REP.format(version),
+            s_text,
+            flags=_R_VERSION_FLAGS,
+        )
+        p_file_po.write_text(s_text)
 
     # --------------------------------------------------------------------------
     # NB: step #5 is translate

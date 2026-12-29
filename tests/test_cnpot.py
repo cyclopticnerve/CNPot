@@ -348,6 +348,7 @@ class TestCNPot(unittest.TestCase):
         # nuke old folder
         p_dir_i18n = _P_DIR_PRJ / "i18n"
         if p_dir_i18n.exists():
+            print("removing existing dir")
             shutil.rmtree(p_dir_i18n)
 
         # run with params
@@ -356,7 +357,7 @@ class TestCNPot(unittest.TestCase):
             [Path("src")],
             ["es"],
             "cyclopticnerve@gmail.com",
-            "0.0.1",
+            "",
             "bugs.cyclopticnerve@gmail.com",
             "I18N",
             Path("src/gui/desktop/template.desktop"),
@@ -387,7 +388,7 @@ class TestCNPot(unittest.TestCase):
             [Path("src")],
             ["es", "de"],
             "cyclopticnerve@gmail.com",
-            "0.0.2",
+            "3.3.3",
             "BUGS.cyclopticnerve@gmail.com",
             "I18N",
             Path("src/gui/desktop/template.desktop"),

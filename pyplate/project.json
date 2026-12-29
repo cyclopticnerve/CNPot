@@ -1,6 +1,6 @@
 {
     "PUB_META": {
-        "META_SHORT_DESC": "A lightweight i18n library for Python projects",
+        "META_SHORT_DESC": "Like Babel, but terrible!",
         "META_VERSION": "0.0.0",
         "META_KEYWORDS": ["Python", "i18n"],
         "META_DEPS": {
