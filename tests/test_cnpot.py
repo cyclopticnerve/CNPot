@@ -23,17 +23,10 @@ time, to keep my laptop from fucking off into low earth orbit. -)
 # system imports
 from pathlib import Path
 import shutil
-import sys
 import unittest
 
 # local imports
-# NB: fudge the path
-_P_DIR_PRJ = Path(__file__).parents[1].resolve()  # CNPot
-_P_DIR_SRC = _P_DIR_PRJ / "src"
-sys.path.insert(0, str(_P_DIR_SRC))
-
-# ahem, i said local imports!
-import cnpot  # pylint: disable=wrong-import-position
+from cnpot import cnpot
 
 # ------------------------------------------------------------------------------
 # Constants
@@ -41,7 +34,7 @@ import cnpot  # pylint: disable=wrong-import-position
 
 # This is the only project_dir that is valid
 # use it for all following tests (except test_project_dir)
-_P_DIR_PRJ = _P_DIR_PRJ / "tests/MyProject"
+_P_DIR_PRJ = Path(__file__).parents[1].resolve() / "tests/MyProject"
 
 # ------------------------------------------------------------------------------
 # Public classes
@@ -102,7 +95,12 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(val, [], [], "cp", "ver", "bugs")
+                try:
+                    cnpot.main(val, [], [], "cp", "ver", "bugs")
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the sources parameter
@@ -157,7 +155,12 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(_P_DIR_PRJ, val, [], "cp", "ver", "bugs")
+                try:
+                    cnpot.main(_P_DIR_PRJ, val, [], "cp", "ver", "bugs")
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the langs parameter
@@ -183,7 +186,12 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(_P_DIR_PRJ, [], val, "cp", "ver", "bugs")
+                try:
+                    cnpot.main(_P_DIR_PRJ, [], val, "cp", "ver", "bugs")
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the comments parameter
@@ -209,7 +217,12 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(_P_DIR_PRJ, [], [], "cp", "ver", "bugs", val)
+                try:
+                    cnpot.main(_P_DIR_PRJ, [], [], "cp", "ver", "bugs", val)
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the desk_in parameter
@@ -237,7 +250,14 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(_P_DIR_PRJ, [], [], "cp", "ver", "bugs", None, val)
+                try:
+                    cnpot.main(
+                        _P_DIR_PRJ, [], [], "cp", "ver", "bugs", None, val
+                    )
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the desk_out parameter
@@ -264,9 +284,22 @@ class TestCNPot(unittest.TestCase):
 
             # run with params
             with self.subTest(val=val):
-                cnpot.main(
-                    _P_DIR_PRJ, [], [], "cp", "ver", "bugs", None, None, val
-                )
+                try:
+                    cnpot.main(
+                        _P_DIR_PRJ,
+                        [],
+                        [],
+                        "cp",
+                        "ver",
+                        "bugs",
+                        None,
+                        None,
+                        val,
+                    )
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test both desk_in and desk_out against each other
@@ -299,17 +332,22 @@ class TestCNPot(unittest.TestCase):
                 print("//////////////////////////////////////////////////////")
 
                 # do either 1/1 or 0/1
-                cnpot.main(
-                    _P_DIR_PRJ,
-                    [],
-                    [],
-                    "cp",
-                    "ver",
-                    "bugs",
-                    None,
-                    val,
-                    p_out_good,
-                )
+                try:
+                    cnpot.main(
+                        _P_DIR_PRJ,
+                        [],
+                        [],
+                        "cp",
+                        "ver",
+                        "bugs",
+                        None,
+                        val,
+                        p_out_good,
+                    )
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
                 # context
                 print()
@@ -319,17 +357,22 @@ class TestCNPot(unittest.TestCase):
                 print("//////////////////////////////////////////////////////")
 
                 # do either 1/0 or 0/0
-                cnpot.main(
-                    _P_DIR_PRJ,
-                    [],
-                    [],
-                    "cp",
-                    "ver",
-                    "bugs",
-                    None,
-                    val,
-                    p_out_bad,
-                )
+                try:
+                    cnpot.main(
+                        _P_DIR_PRJ,
+                        [],
+                        [],
+                        "cp",
+                        "ver",
+                        "bugs",
+                        None,
+                        val,
+                        p_out_bad,
+                    )
+                except ValueError as e:
+                    print(e)  # project_dir
+                except OSError as e:
+                    print(e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the main function with sensible inputs (first run)
@@ -352,17 +395,22 @@ class TestCNPot(unittest.TestCase):
             shutil.rmtree(p_dir_i18n)
 
         # run with params
-        cnpot.main(
-            _P_DIR_PRJ,
-            [Path("src")],
-            ["es"],
-            "cyclopticnerve@gmail.com",
-            "",
-            "bugs.cyclopticnerve@gmail.com",
-            "I18N",
-            Path("src/gui/desktop/template.desktop"),
-            Path("src/gui/desktop/MyProject.desktop"),
-        )
+        try:
+            cnpot.main(
+                _P_DIR_PRJ,
+                [Path("src")],
+                ["es"],
+                "cyclopticnerve@gmail.com",
+                "",
+                "bugs.cyclopticnerve@gmail.com",
+                "I18N",
+                Path("src/gui/desktop/template.desktop"),
+                Path("src/gui/desktop/MyProject.desktop"),
+            )
+        except ValueError as e:
+            print(e)  # project_dir
+        except OSError as e:
+            print("xx:", e)  # subprocess
 
     # --------------------------------------------------------------------------
     # Test the main function with sensible inputs (next run)
@@ -383,18 +431,22 @@ class TestCNPot(unittest.TestCase):
         print("//////////////////////////////////////////////////////////")
 
         # run with params
-        cnpot.main(
-            _P_DIR_PRJ,
-            [Path("src")],
-            ["es", "de"],
-            "cyclopticnerve@gmail.com",
-            "3.3.3",
-            "BUGS.cyclopticnerve@gmail.com",
-            "I18N",
-            Path("src/gui/desktop/template.desktop"),
-            Path("src/gui/desktop/MyProject.desktop"),
-        )
-
+        try:
+            cnpot.main(
+                _P_DIR_PRJ,
+                [Path("src")],
+                ["es", "de"],
+                "cyclopticnerve@gmail.com",
+                "3.3.3",
+                "BUGS.cyclopticnerve@gmail.com",
+                "I18N",
+                Path("src/gui/desktop/template.desktop"),
+                Path("src/gui/desktop/MyProject.desktop"),
+            )
+        except ValueError as e:
+            print(e)  # project_dir
+        except OSError as e:
+            print(e)  # subprocess
 
 
 # ------------------------------------------------------------------------------

@@ -90,6 +90,18 @@ _S_DIR_MO: Final[str] = "{}/LC_MESSAGES"
 _S_ERR_PRJ_DIR: Final[str] = (
     "Error: project_dir '{}' must be an absolute existing directory"
 )
+_S_ERR_XGT_FAIL: Final[str] = (
+    "xgettext failed with cmd:\n{}\nand stderr was:\n{}"
+)
+_S_ERR_INT_FAIL: Final[str] = (
+    "msginit failed with cmd:\n{}\nand stderr was:\n{}"
+)
+_S_ERR_UPD_FAIL: Final[str] = (
+    "msgmerge failed with cmd:\n{}\nand stderr was:\n{}"
+)
+_S_ERR_FMT_FAIL: Final[str] = (
+    "msgfmt failed with cmd:\n{}\nand stderr was:\n{}"
+)
 
 # warnings
 _S_WARN_SRC_EXIST: Final[str] = "Warning: source '{}' does not exist"
@@ -164,9 +176,7 @@ _R_CHARSET_SCH: Final[str] = (
 )
 _R_CHARSET_REP: Final[str] = r"\g<1>{}\g<3>"
 _R_CHARSET_FLAGS: Final[re.RegexFlag] = re.M
-_R_VERSION_SCH: Final[str] = (
-    r"^(\"Project-Id-Version: )(.* )(.*)(\\n\")$"
-)
+_R_VERSION_SCH: Final[str] = r"^(\"Project-Id-Version: )(.* )(.*)(\\n\")$"
 _R_VERSION_REP: Final[str] = r"\g<1>\g<2>{}\g<4>"
 _R_VERSION_FLAGS: Final[re.RegexFlag] = re.M
 
@@ -227,8 +237,9 @@ def main(
             (default: None)
 
     Raises:
-        IOError: If project_dir is not absolute, does not exist, or is not a
+        ValueError: If project_dir is not absolute, does not exist, or is not a
             directory.
+        OSError: If any of the subprocesses fails.
 
     This function does all the work to scrape strings from the source code,
     produce a PO Template, and compile translated .po files into .mo files.
@@ -251,7 +262,7 @@ def main(
         or not project_dir.is_absolute()
         or not project_dir.is_dir()  # also exists()
     ):
-        raise IOError(_S_ERR_PRJ_DIR.format(project_dir))
+        raise ValueError(_S_ERR_PRJ_DIR.format(project_dir))
 
     # --------------------------------------------------------------------------
     # sanitize sources
@@ -468,9 +479,10 @@ def main(
     # run cmd
     cmd = shlex.split(cmd)
     try:
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
     except subprocess.CalledProcessError as e:
-        print(e)
+        msg = _S_ERR_XGT_FAIL.format(e.cmd, e.stderr)
+        raise OSError(msg) from e
 
     # --------------------------------------------------------------------------
 
@@ -520,7 +532,8 @@ def main(
         try:
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
-            print(e)
+            msg = _S_ERR_INT_FAIL.format(e.cmd, e.stderr)
+            raise OSError(msg) from e
 
     # --------------------------------------------------------------------------
     # Get all po files (required for steps 4, 6, 7)
@@ -544,7 +557,8 @@ def main(
         try:
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
-            print(e)
+            msg = _S_ERR_UPD_FAIL.format(e.cmd, e.stderr)
+            raise OSError(msg) from e
 
         # ----------------------------------------------------------------------
         # NB: here is another issue. msgmerge does not update the product
@@ -588,7 +602,8 @@ def main(
         try:
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
-            print(e)
+            msg = _S_ERR_FMT_FAIL.format(e.cmd, e.stderr)
+            raise OSError(msg) from e
 
     # ----------------------------------------------------------------------
     # 7. Desktop
@@ -615,7 +630,8 @@ def main(
         try:
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
-            print(e)
+            msg = _S_ERR_FMT_FAIL.format(e.cmd, e.stderr)
+            raise OSError(msg) from e
 
     # print everything for tests
     # NB: i dont know how to join literals and f strings without using +=

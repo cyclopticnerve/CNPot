@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MyProject 0\n"
+"Project-Id-Version: MyProject 3.3.3\n"
 "Report-Msgid-Bugs-To: BUGS.cyclopticnerve@gmail.com\n"
-"POT-Creation-Date: 2026-12-28 15:28-0500\n"
-"PO-Revision-Date: 2026-12-28 15:28-0500\n"
+"POT-Creation-Date: 2026-12-30 10:56-0500\n"
+"PO-Revision-Date: 2026-12-30 10:56-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: de\n"

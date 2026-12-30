@@ -1,25 +1,12 @@
-README.md
-    check version/short desc after bake
-    save wtfpl badge locally
-pyproject.toml
-    check version/short desc after bake
-    do we need package dirs/self install?
-pyplate
-    both need work
-    set version/short desk/keywords/etc in project.json
-
-misc
-    project.txt - clean up
-    cnpot.json - for cli
-    office -
-    
-================================================================================
 
 FIXME: xgettext does not like files with spaces
         puts unicode in comments/sets all to UTF-8
         try from cmd line
 FIXME: make pylance "not used" a problem (try restart)
 
+NEXT: should just distribute single file?
+NEXT: label all params for format strings
+NEXT: add option for verbose (i don't like functions printing by themselves)
 NEXT: charset can be fixed by adding .UTF-8 to lang name
 NEXT: use toml instead of json to allow comments in cfg files
 NEXT: sanitize meta (so far only empty bus is an issue)
@@ -33,6 +20,7 @@ NEXT: glob pattern to ignore dot files/folders
 NEXT: (CLI) verbose param combines stdout and stderr from all subprocs
         where does print() go?
 NEXT: (CLI) config file is namespaced to allow embedding in other configs
+NEXT: (CLI) option to create helper.py
 
 DONE: test in/out files with spaces for quoting
 DONE: test for all strs/paths OUTSIDE project_dir
@@ -42,4 +30,7 @@ DONE: who has +x/shebang
 DONE: compare all docstrings to google style
 DONE: ui/glade always show comments, even when None/""
 DONE: test_next po version not updated
-
+DONE: add try/except to all tests
+DONE: add raise to all sp calls
+DONE: why cant test see cnpot? should be editable in venv
+DONE: should src be named cnpot? maybe for dist? see cnlib
