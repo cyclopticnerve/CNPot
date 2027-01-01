@@ -4,6 +4,7 @@ FIXME: xgettext does not like files with spaces
         try from cmd line
 FIXME: make pylance "not used" a problem (try restart)
 
+
 NEXT: should just distribute single file?
 NEXT: label all params for format strings
 NEXT: add option for verbose (i don't like functions printing by themselves)
