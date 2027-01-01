@@ -20,7 +20,7 @@ Like Babel, but terrible!
 <!-- __RM_SHORT_DESC__ -->
 
 <!-- __RM_VERSION__ -->
-Version 0.0.0
+Version 0.0.2
 <!-- __RM_VERSION__ -->
 
 <!-- __RM_SCREENSHOT__ -->

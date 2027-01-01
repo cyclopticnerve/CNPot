@@ -105,7 +105,7 @@ def _do_command(msg: str, cmd: str):
     """
 
     # print the opening line and leave the cursor at the end of the line
-    print(msg, end="")
+    print(msg, end="", flush=True)
 
     # the cmd to run
     # NB: format strings ignore options that exceed the number of positions -)

@@ -1,9 +1,9 @@
 # ------------------------------------------------------------------------------
-# Package : __PP_NAME_PRJ_BIG__                                    /          \
-# Filename: __PP_NAME_PRJ_BIG__.desktop                           |     ()     |
-# Date    : __PP_DATE__                                           |            |
-# Author  : __PP_AUTHOR__                                         |   \____/   |
-# License : __PP_LICENSE_NAME__                                    \          /
+# Package : CNPot                                                  /          \
+# Filename: CNPot.desktop                                         |     ()     |
+# Date    : 01/01/2027                                            |            |
+# Author  : cyclopticnerve                                        |   \____/   |
+# License : WTFPLv2                                                \          /
 # ------------------------------------------------------------------------------
 
 [Desktop Entry]
@@ -11,13 +11,13 @@ Encoding=UTF-8
 Version=1.0
 Type=Application
 Terminal=false
-Exec=__PP_NAME_PRJ_SMALL__
-StartupWMClass=__PP_NAME_PRJ_SMALL__.py
+Exec=cnpot
+StartupWMClass=cnpot.py
 # I18N: program name (DO NOT TRANSLATE)
-Name=__PP_NAME_PRJ__
-Icon=__PP_IMG_DESK__
+Name=CNPot
+Icon=.local/share/cnpot/images/cnpot.png
 # I18N: short description
-Comment=Short description
+Comment=Like Babel, but terrible!
 Categories=
 X-Desktop-File-Install-Version=0.26
 

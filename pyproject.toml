@@ -12,8 +12,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "CNPot"
-version = "0.0.0"
-description = "Short description"
+version = "0.0.2"
+description = "Like Babel, but terrible!"
 authors = [{ name = "cyclopticnerve", email = "cyclopticnerve@gmail.com" }]
 readme = "README.md"
 license = { file = "LICENSE.txt" }
@@ -23,7 +23,7 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
 ]
-keywords = []
+keywords = ["Python", "i18n"]
 dependencies = []
 requires-python = ">=3.14"
 

@@ -23,4 +23,7 @@ commit one last time to dev
 make branch for bake
 checkout bake branch
 
+bake
+meld before/after
+
 

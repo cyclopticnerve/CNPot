@@ -53,7 +53,7 @@
         "__PP_NAME_SEC_SMALL__": "cnpot",
         "__PP_NAME_SEC_PASCAL__": "Cnpot",
         "__PP_NAME_VENV__": ".venv-cnpot",
-        "__PP_DATE__": "12/10/2026",
+        "__PP_DATE__": "01/01/2027",
         "__PP_FILE_APP__": "cnpot_app",
         "__PP_CLASS_APP__": "CnpotApp",
         "__PP_FILE_WIN__": "cnpot_win",
@@ -65,8 +65,8 @@
         "__PP_IMG_DESK__": ".local/share/cnpot/images/cnpot.png",
         "__PP_IMG_DASH__": "../../../images/cnpot.png",
         "__PP_IMG_ABOUT__": "../../../images/cnpot.png",
-        "__PP_VER_MMR__": "0.0.0",
-        "__PP_VER_DISP__": "Version 0.0.0",
-        "__PP_FMT_DIST__": "cnpot-0.0.0"
+        "__PP_VER_MMR__": "0.0.2",
+        "__PP_VER_DISP__": "Version 0.0.2",
+        "__PP_FMT_DIST__": "cnpot-0.0.2"
     }
 }

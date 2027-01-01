@@ -1,8 +1,11 @@
 {
     "PUB_META": {
         "META_SHORT_DESC": "Like Babel, but terrible!",
-        "META_VERSION": "0.0.0",
-        "META_KEYWORDS": ["Python", "i18n"],
+        "META_VERSION": "0.0.2",
+        "META_KEYWORDS": [
+            "Python",
+            "i18n"
+        ],
         "META_DEPS": {
             "Python 3.14+": "https://python.org"
         },
@@ -15,7 +18,7 @@
             ".VSCodeCounter",
             "*.code-workspace",
             "dist",
-            "i18n",
+            "**/i18n",
             "misc",
             "site",
             "todo",
