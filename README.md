@@ -8,9 +8,10 @@
 
 # ![Logo](images/cnpot.png) CNPot
 
-## "It mostly works" ™©®℠
+## "It mostly works" ™©®
 
 [![No-AI](images/no_ai.png)](https://notbyai.fyi/ "https://notbyai.fyi/")<br>
+**No AI was used to generate this code.**<br>
 
 [![License: WTFPLv2](images/wtfpl.svg)](http://www.wtfpl.net)
 
@@ -126,8 +127,6 @@ Then run:
 (venv) user@host:~/MyProject$ python -m pip3 install -r requirements.txt
 ```
 <!-- __RM_PKG__ -->
-```widget:task-progress
-```
 
 
 ## Usage
@@ -137,10 +136,11 @@ Read the full [documentation](https://cyclopticnerve.github.io/CNPot).
 <!-- __RM_PKG__ -->
 In your project folder:
 ```bash
-user@host:~/MyProject$ . .venv/bin/activate
-(venv) user@host:~/MyProject$ python -m pip uninstall cnpot
+$ . .venv/bin/activate
+$ python -m pip uninstall cnpot
 ```
 <!-- __RM_PKG__ -->
+
 
 ## Documentation
 See the full [documentation](https://cyclopticnerve.github.io/CNPot).
@@ -149,6 +149,8 @@ See the full [documentation](https://cyclopticnerve.github.io/CNPot).
 If you are developing this project, make sure you run the "develop.py" script
 first to create the proper virtual environment and install the requirements (if
 any).
+
+## IF YOU ARE USING VSCODE, MAKE SURE YOU SET THE PYTHON VENV CORRECTLY!!!
 
 ## Issues
 xgettext does not play well with Paths that have spaces in them. It should

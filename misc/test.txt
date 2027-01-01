@@ -1,0 +1,1 @@
+test_project_dir should have seven failures. see the source code for more info.

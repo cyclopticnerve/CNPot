@@ -12,16 +12,18 @@
 # ------------------------------------------------------------------------------
 
 # my stuff
-__pycache__/
 .VSCodeCounter/
-*.code-workspace/
+*.code-workspace
 .venv*/
+# NB: these come from dunders, they are not necessarily duplicates
+dist/
 log/
+site/
 
 # ------------------------------------------------------------------------------
 
 # Byte-compiled / optimized / DLL files
-__mycache__/
+__pycache__/
 *.py[cod]
 *$py.class
 

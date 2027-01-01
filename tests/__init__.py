@@ -1,1 +1,1 @@
-# dummy file to get test_cnpot to work
+# dummy file to get unit tests to work

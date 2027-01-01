@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------------
 
 """
-The develop script for this project
+The develop script for this project.
 
 This file sets up a virtual environment for developing the project. The main
 purpose is to get the venv name right, install any requirements, and install
@@ -26,7 +26,7 @@ import sys
 from typing import Final
 
 # ------------------------------------------------------------------------------
-# Global constants
+# Constants
 # ------------------------------------------------------------------------------
 
 # # get prj dir path
@@ -40,13 +40,13 @@ _S_FILE_REQS: Final[str] = "requirements.txt"
 _S_MSG_VENV: Final[str] = "Making venv folder... "
 _S_MSG_REQS: Final[str] = "Installing requirements... "
 _S_MSG_SELF: Final[str] = "Installing self in venv... "
-_S_MSG_PASS: Final[str] = "Pass"
-_S_MSG_FAIL: Final[str] = "Fail"
+_S_MSG_DONE: Final[str] = "Done"
+_S_MSG_FAIL: Final[str] = "Failed"
 
 # commands
 _S_CMD_VENV: Final[str] = (
     "cd {};"  # _P_DIR_PRJ
-    "python3 -m ven {}"  # _S_NAME_VENV
+    "python3 -m venv {}"  # _S_NAME_VENV
 )
 _S_CMD_REQS: Final[str] = (
     "cd {};"  # _P_DIR_PRJ
@@ -116,7 +116,7 @@ def _do_command(msg: str, cmd: str):
         subprocess.run(
             s_cmd, check=True, shell=True, capture_output=True, text=True
         )
-        print(_S_MSG_PASS)
+        print(_S_MSG_DONE)
 
     # something bad happened
     except subprocess.CalledProcessError as e:

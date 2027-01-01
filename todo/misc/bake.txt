@@ -1,9 +1,0 @@
-diff curr prj w/ def prj (meld)
-do last commit before bake
-bake
-diff all in github pane w/ curr
-check all non-github files (dist, etc.)
-commit and tag w/ version
-merge dev to main
-checkout dev
-do github site (keywords/meta, make release)

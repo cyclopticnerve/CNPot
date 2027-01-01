@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
 # ------------------------------------------------------------------------------
 # Package : CNPot                                                  /          \
-# Filename: test_cnpot.py                                         |     ()     |
+# Filename: unit_test.py                                          |     ()     |
 # Date    : 12/10/2026                                            |            |
 # Author  : cyclopticnerve                                        |   \____/   |
 # License : WTFPLv2                                                \          /
@@ -48,7 +48,7 @@ class TestCNPot(unittest.TestCase):
     """
     The public class to do testing.
 
-    Do the testing of the public class.
+    Runs all tests in this class.
     """
 
     # --------------------------------------------------------------------------

@@ -15,7 +15,6 @@
             ".VSCodeCounter",
             "*.code-workspace",
             "dist",
-            "docs",
             "i18n",
             "misc",
             "site",
@@ -34,7 +33,8 @@
         ],
         "SKIP_HEADER": [],
         "SKIP_CODE": [
-            "conf"
+            "conf",
+            "docs"
         ],
         "SKIP_TREE": [
             ".git",
@@ -71,7 +71,7 @@
     },
     "PUB_DOCS": {
         "DOCS_THEME": "readthedocs",
-        "DOCS_USE_RM": false,
+        "DOCS_USE_RM": true,
         "DOCS_MAKE_API": true,
         "DOCS_DIR_API": [
             "cnpot"
